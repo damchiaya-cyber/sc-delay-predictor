@@ -20,7 +20,7 @@ The Streamlit application provides shipment risk predictions, data exploration, 
 
 ### 1. Delay Risk Prediction
 
-![Delay Risk Prediction](assets/sc-delayrisk-2.png)
+![Delay Risk Prediction](assets/c-delayrisk-2.png)
 
 ### 2. Data Explorer
 
