@@ -1,0 +1,13 @@
+# Streamlit only reads this file from the directory where `streamlit run` is launched,
+# so it lives in the project root (the original sat in dashboards/ and was ignored).
+
+[theme]
+base = "light"
+primaryColor = "#2E5F74"
+backgroundColor = "#F3F5F4"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#1C2530"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false

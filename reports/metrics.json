@@ -1,0 +1,118 @@
+{
+  "note": "Trained and tested on SYNTHETIC data. Scores show how well the model recovers the simulator's rules, not real-world performance.",
+  "data": {
+    "n_train": 4000,
+    "n_test": 1000,
+    "train_period": [
+      "2026-08-25 00:02:00",
+      "2026-09-05 14:58:00"
+    ],
+    "test_period": [
+      "2026-09-05 15:05:00",
+      "2026-09-08 22:59:00"
+    ],
+    "violation_rate_train": 0.225,
+    "violation_rate_test": 0.172
+  },
+  "xgboost": {
+    "roc_auc": 0.9054565498258622,
+    "pr_auc": 0.6805976750839567,
+    "brier": 0.08206591010093689,
+    "roc_auc_ci95_bootstrap": [
+      0.8795685365920337,
+      0.9317643427976908
+    ],
+    "at_high_risk_threshold": {
+      "threshold": 0.5,
+      "precision": 0.6745562130177515,
+      "recall": 0.6627906976744186,
+      "f1": 0.6686217008797654,
+      "true_positives": 114,
+      "false_positives": 55,
+      "false_negatives": 58,
+      "true_negatives": 773
+    },
+    "at_medium_risk_threshold": {
+      "threshold": 0.25,
+      "precision": 0.5864978902953587,
+      "recall": 0.8081395348837209,
+      "f1": 0.6797066014669927,
+      "true_positives": 139,
+      "false_positives": 98,
+      "false_negatives": 33,
+      "true_negatives": 730
+    }
+  },
+  "logistic_regression": {
+    "roc_auc": 0.8991791652623301,
+    "pr_auc": 0.6859032506839957,
+    "brier": 0.08138425219939144
+  },
+  "prevalence_baseline": {
+    "roc_auc": 0.5,
+    "pr_auc": 0.172,
+    "brier": 0.14522500000000002
+  },
+  "risk_levels": [
+    {
+      "risk_level": "LOW",
+      "n_shipments": 763,
+      "observed_violation_rate": 0.04325032765399738,
+      "mean_predicted_probability": 0.06383439153432846
+    },
+    {
+      "risk_level": "MEDIUM",
+      "n_shipments": 68,
+      "observed_violation_rate": 0.36764705882352944,
+      "mean_predicted_probability": 0.3889598548412323
+    },
+    {
+      "risk_level": "HIGH",
+      "n_shipments": 169,
+      "observed_violation_rate": 0.6745562130177515,
+      "mean_predicted_probability": 0.6452099680900574
+    }
+  ],
+  "weather_ablation": {
+    "roc_auc_with_weather": 0.9054565498258622,
+    "roc_auc_without_weather": 0.9031955679137176
+  },
+  "permutation_importance_roc_auc": {
+    "carrier_name": {
+      "mean": 0.015026401527918176,
+      "std": 0.003779020907589253
+    },
+    "distance_km": {
+      "mean": 0.005462167172227772,
+      "std": 0.0023907911754871597
+    },
+    "expected_duration_hours": {
+      "mean": 0.0006481013369283528,
+      "std": 0.0006936079414747008
+    },
+    "sla_buffer_hours": {
+      "mean": 9.093079429272067e-05,
+      "std": 2.5436040454293993e-05
+    },
+    "dispatch_hour": {
+      "mean": 0.3275060386473429,
+      "std": 0.02473963770747223
+    },
+    "dispatch_dayofweek": {
+      "mean": 0.05800085664532072,
+      "std": 0.007040728238548255
+    },
+    "precipitation_mm": {
+      "mean": 0.0015988372093022952,
+      "std": 0.000869418194145279
+    },
+    "wind_speed_kmh": {
+      "mean": -0.0005540107853051146,
+      "std": 0.002199553141862564
+    }
+  },
+  "thresholds": {
+    "medium": 0.25,
+    "high": 0.5
+  }
+}
